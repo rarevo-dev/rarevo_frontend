@@ -700,6 +700,14 @@ section:has(>.wrap>.ba) .bat{order:2;text-align:left!important;margin:0!importan
  .bpfeat .bpt a{font-size:12.5px}
 }
 @media(max-width:400px){.bpfeat .bpt p{-webkit-line-clamp:1}.bpfeat .bpt h3{font-size:14px}}
+/* Show each photo whole: no cropping. Small cards size the photo by height and keep its own shape. */
+.bpfeat .bpi{object-fit:contain!important;object-position:center!important;background:#f1e9df}
+.bpfeat .bp.bpimg:not(:first-child){grid-template-columns:auto 1fr}
+.bpfeat .bp.bpimg:not(:first-child) .bpi{height:calc((var(--fh) - 32px) / 3 - 28px);width:auto;max-width:42vw;background:none}
+@media(max-width:900px){
+ .bpfeat .bp.bpimg,.bpfeat .bp.bpimg:first-child,.bpfeat .bp.bpimg:not(:first-child){grid-template-columns:auto 1fr}
+ .bpfeat .bp.bpimg .bpi,.bpfeat .bp.bpimg:first-child .bpi,.bpfeat .bp.bpimg:not(:first-child) .bpi{height:calc((var(--fh) - 30px) / 4 - 20px);width:auto;max-width:40vw;background:none}
+}
 </style>
 </head>
 
