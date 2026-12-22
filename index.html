@@ -785,6 +785,23 @@ window.RV_ADMIN_URL = 'https://admin.rarevoindia.com/';
       return j;
     }};
   var img=function(p){return /^(https?:|data:)/.test(p)?p:API+p};
+  /* Product text and photos come from the admin panel and are put into the page as HTML.
+     Clean them once here so a product can never run script in a shopper's browser. */
+  var txt=function(v,bad){return String(v==null?'':v).replace(bad,'')};
+  /* Product names: swap the characters that could break the page for look-alikes, so names still read the same. */
+  var nameTxt=function(v){return String(v==null?'':v).replace(/"([^"<>]*)"/g,'\u201c$1\u201d').replace(/"/g,'\u201d').replace(/</g,'\u2039').replace(/>/g,'\u203a')};
+  var safeUrl=function(u){return typeof u==='string'&&u&&!/[\s"'<>`\\]/.test(u)&&!/^(javascript|vbscript|data):/i.test(u)};
+  var safeHtml=function(h){
+    try{
+      var d=new DOMParser().parseFromString('<body>'+String(h==null?'':h)+'</body>','text/html');
+      d.body.querySelectorAll('script,style,iframe,frame,frameset,object,embed,applet,link,meta,base,form,input,button,textarea,select,svg,math,template,noscript').forEach(function(e){e.remove()});
+      d.body.querySelectorAll('*').forEach(function(e){[].slice.call(e.attributes).forEach(function(a){
+        var n=a.name.toLowerCase(),v=a.value.replace(/[\s\u0000-\u001f]+/g,'').toLowerCase();
+        if(n.indexOf('on')===0||n==='srcdoc'||(n==='style'&&/expression|url\(|javascript:/.test(v))||(/^(href|src|xlink:href|action|formaction|srcset|background|poster)$/.test(n)&&/^(javascript|vbscript|data):/.test(v)))e.removeAttribute(a.name);
+      })});
+      return d.body.innerHTML;
+    }catch(e){return String(h==null?'':h).replace(/</g,'&lt;')}
+  };
   var started=0,start=function(){
     if(document.readyState==='loading'){document.addEventListener('DOMContentLoaded',start);return}if(started)return;started=1;
     var s=document.createElement('script');s.textContent=document.getElementById('rv-app').textContent;document.body.appendChild(s);
@@ -794,7 +811,7 @@ window.RV_ADMIN_URL = 'https://admin.rarevoindia.com/';
    .then(function(){return RV.call('/payments/config')}).then(function(c){window.RV_PAY=c.methods}).catch(function(){window.RV_PAY=['Cash on delivery']})
    .then(function(){return RV.call('/products')}).then(function(r){
      /* h handle, t title, c category, p price, m mrp, a available, i images, r aspect, d description, n new */
-     window.RV_PRODUCTS=r.products.map(function(x){return{sid:x.id,h:x.handle,t:x.name,c:x.category,p:x.price,m:x.mrp,a:x.available?1:0,i:(x.images||[]).map(img),r:x.aspect||1,d:x.description,n:x.isNew?1:0,st:x.stock,bs:x.bestSeller?1:0,tr:x.trending?1:0}});
+     window.RV_PRODUCTS=r.products.map(function(x){return{sid:x.id,h:x.handle,t:nameTxt(x.name),c:txt(x.category,/[<>"'`\\]/g),p:x.price,m:x.mrp,a:x.available?1:0,i:(x.images||[]).filter(safeUrl).map(img),r:x.aspect||1,d:safeHtml(x.description),n:x.isNew?1:0,st:x.stock,bs:x.bestSeller?1:0,tr:x.trending?1:0}});
    }).catch(function(e){window.RV_PRODUCTS=[];window.RV_ERR=e.message}).then(start);
 })();
 </script>
