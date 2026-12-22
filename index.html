@@ -677,15 +677,29 @@ section:has(>.wrap>.ba) .bat{order:2;text-align:left!important;margin:0!importan
 .bp.bpimg{display:grid;grid-template-columns:minmax(0,340px) 1fr;gap:24px;align-items:center}
 .bp.bpimg .bpi{width:100%;height:230px;object-fit:cover;object-position:center 25%;border-radius:6px;display:block}
 @media(max-width:700px){.bp.bpimg{grid-template-columns:1fr;gap:14px}.bp.bpimg .bpi{height:200px}}
-/* Our story: left half, full height. The other three: stacked in the right half. */
-.bpfeat{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,auto);gap:22px;margin-bottom:22px}
-.bpfeat .bp.bpimg{margin-bottom:0!important}
-.bpfeat .bp.bpimg:first-child{grid-row:1/4;display:flex;flex-direction:column;gap:18px}
-.bpfeat .bp.bpimg:first-child .bpi{flex:1;height:auto;min-height:320px}
-.bpfeat .bp.bpimg:not(:first-child){grid-template-columns:minmax(0,190px) 1fr;gap:18px}
-.bpfeat .bp.bpimg:not(:first-child) .bpi{height:150px}
-@media(max-width:900px){.bpfeat{grid-template-columns:1fr;grid-template-rows:none}.bpfeat .bp.bpimg:first-child{grid-row:auto}.bpfeat .bp.bpimg:first-child .bpi{flex:none;height:260px;min-height:0}}
-@media(max-width:560px){.bpfeat .bp.bpimg:not(:first-child){grid-template-columns:1fr}.bpfeat .bp.bpimg:not(:first-child) .bpi{height:200px}}
+/* Our story: left half, full height. The other three: stacked in the right half.
+   The four cards are sized to the screen so they all show without scrolling. */
+.wrap:has(>.bpfeat){padding-top:18px!important}
+.wrap:has(>.bpfeat)>.sh{margin-bottom:16px!important;padding-bottom:10px!important}
+.bpfeat{--fh:max(520px,calc(100svh - var(--hh,65px) - 150px));display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,minmax(0,1fr));gap:16px;height:var(--fh);margin-bottom:22px}
+.bpfeat .bp.bpimg{margin-bottom:0!important;min-height:0;overflow:hidden}
+.bpfeat .bpt{min-width:0}
+.bpfeat .bpt h3{margin:4px 0 6px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bpfeat .bpt p{margin:0 0 6px;line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.bpfeat .bp.bpimg:first-child{grid-row:1/4;display:flex;flex-direction:column;gap:14px}
+.bpfeat .bp.bpimg:first-child .bpi{flex:1;height:auto;min-height:0}
+.bpfeat .bp.bpimg:not(:first-child){grid-template-columns:minmax(0,40%) 1fr;gap:16px;padding:14px 18px!important;align-items:center}
+.bpfeat .bp.bpimg:not(:first-child) .bpi{height:100%;min-height:0}
+.bpfeat .bp.bpimg:not(:first-child) .bpt p{font-size:14px}
+@media(max-width:900px){
+ .bpfeat{--fh:max(480px,calc(100svh - var(--hh,65px) - 140px));grid-template-columns:1fr;grid-template-rows:repeat(4,minmax(0,1fr));gap:10px}
+ .bpfeat .bp.bpimg,.bpfeat .bp.bpimg:first-child,.bpfeat .bp.bpimg:not(:first-child){grid-row:auto;display:grid;grid-template-columns:minmax(0,38%) 1fr;gap:12px;padding:10px 12px!important;align-items:center}
+ .bpfeat .bp.bpimg .bpi,.bpfeat .bp.bpimg:first-child .bpi,.bpfeat .bp.bpimg:not(:first-child) .bpi{flex:none;height:100%;min-height:0;border-radius:4px}
+ .bpfeat .bpt span{font-size:11px}.bpfeat .bpt h3{font-size:15px;margin:2px 0 4px}
+ .bpfeat .bpt p,.bpfeat .bp.bpimg:not(:first-child) .bpt p{font-size:12.5px;margin-bottom:4px}
+ .bpfeat .bpt a{font-size:12.5px}
+}
+@media(max-width:400px){.bpfeat .bpt p{-webkit-line-clamp:1}.bpfeat .bpt h3{font-size:14px}}
 </style>
 </head>
 
